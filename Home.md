@@ -1,1 +1,22 @@
-Welcome to the matsubi0526.github.io wiki!
+## PowerPoint VBA の個人メモ
+### 日付の操作
+#### 現在日時の取得
+- `Now()` 関数で取得。加減操作は`DateAdd` 関数。返り値は`Date`。
+- コード表記にするには```で囲む。
+```
+Sub Macro2(mn As Long)
+    Dim nowDateUTC As Date
+    nowDateUTC = DateAdd("h", -9, Now())
+    TmpDate = DateAdd("n", mn, nowDateUTC)
+    Debug.Print TmpDate
+    Debug.Print Format(TmpDate, "yyyymmddhhnnss")
+End Sub
+Sub Macro3()
+    Call Macro2(-150) ' 150分前を取得
+End Sub
+```
+`Marco3` を実行して、イミディエイトに以下のように表示されればOK。
+```
+2019/01/14 11:04:53 
+20190114110453
+```

@@ -5,7 +5,7 @@
 - コード表記にするには```で囲む。
 ```
 Sub Macro2(mn As Long)
-    Dim nowDateUTC As Date
+    Dim nowDateUTC As Date, TmpDate As Date
     nowDateUTC = DateAdd("h", -9, Now())
     TmpDate = DateAdd("n", mn, nowDateUTC)
     Debug.Print TmpDate

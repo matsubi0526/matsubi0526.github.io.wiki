@@ -6,7 +6,8 @@
 ```
 Sub Macro2(mn As Long)
     Dim nowDateUTC As Date, TmpDate As Date
-    nowDateUTC = DateAdd("h", -9, Now())
+    Const JST2UTC As Long = -9
+    nowDateUTC = DateAdd("h", JST2UTC, Now())
     TmpDate = DateAdd("n", mn, nowDateUTC)
     Debug.Print TmpDate
     Debug.Print Format(TmpDate, "yyyymmddhhnnss")
@@ -17,6 +18,6 @@ End Sub
 ```
 `Marco3` を実行して、イミディエイトに以下のように表示されればOK。
 ```
-2019/01/14 11:04:53 
-20190114110453
+2019/01/14 11:04:53  # => Date
+20190114110453       # => String
 ```
